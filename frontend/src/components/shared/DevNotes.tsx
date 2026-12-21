@@ -10,7 +10,7 @@ const DevNotes = () => {
     { title: 'Backend', slug: 'backend' },
     { title: 'Colors', slug: 'colors' },
     { title: 'Library', slug: 'library' },
-    { title: 'Messy IDs', slug: 'messy-ids' },
+    { title: 'Duplicate IDs', slug: 'duplicate-ids' },
   ]
 
   const scrollToId = (id: string) => {
@@ -142,8 +142,8 @@ const DevNotes = () => {
           </ol>
         </li>
         <li>
-          <Text variant="h3" as="h2" id="messy-ids" className="font-bold pt-10 -mt-10 mb-4">
-            Messy IDs
+          <Text variant="h3" as="h2" id="duplicate-ids" className="font-bold pt-10 -mt-10 mb-4">
+            Duplicate IDs
           </Text>
           <Text>
             Spotify can have multiple Ids for the same track, for example:{' '}

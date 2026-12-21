@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const logout = useCallback(async () => {
     try {
-      await axios.post('/auth/logout')
+      await axios.post('/auth/spotify/logout')
       setIsLoggedIn(false)
       setUser(null)
       // Force full page reload for complete session clear after logout

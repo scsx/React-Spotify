@@ -88,8 +88,8 @@ const spotifyApiRouter = express.Router()
 spotifyApiRouter.use('/me', spotifyCurrentUserRoute)
 
 // Other
-spotifyApiRouter.use('/playlists', spotifyPlaylistsByIdRoutes)
 spotifyApiRouter.use('/playlists', spotifyPlaylistsCustomRoutes)
+spotifyApiRouter.use('/playlists', spotifyPlaylistsByIdRoutes)
 spotifyApiRouter.use('/player', spotifyCurrentlyPlayingRoute)
 spotifyApiRouter.use('/search', spotifySearchRoute)
 spotifyApiRouter.use('/artists', spotifyArtistRoute)

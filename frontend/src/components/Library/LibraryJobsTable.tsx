@@ -51,7 +51,7 @@ export default function LibraryJobsTable({
         </TableRow>
       </TableHeader>
       <TableBody>
-        {jobId && (
+        {jobId && currentJobStatus !== 'completed' && currentJobStatus !== 'failed' && (
           <TableRow className="bg-blue-500">
             <TableCell className="font-mono text-sm">{jobId?.slice(0, 14) || 'n/a'}...</TableCell>
             <TableCell className="flex items-center">
@@ -75,7 +75,9 @@ export default function LibraryJobsTable({
             </TableCell>
             <TableCell className="font-mono">
               {currentJobProgress
-                ? `${currentJobProgress.completed || 0}/${currentJobProgress.total || 0}`
+                ? currentJobProgress.requested !== undefined
+                  ? `${currentJobProgress.obtained || 0} obtidas / ${currentJobProgress.requested} pedidas / ${currentJobProgress.failed || 0} falhadas`
+                  : `${currentJobProgress.completed || 0}/${currentJobProgress.total || 0}`
                 : 'starting...'}
             </TableCell>
             <TableCell>
@@ -103,25 +105,36 @@ export default function LibraryJobsTable({
                 <TableCell>
                   <div
                     className={`text-lg h-full flex flex-col items-center ${
-                      job.status === 'completed'
+                      job.status === 'completed' && !(job.progress.failed || 0)
                         ? 'text-green-600'
                         : job.status === 'failed'
                           ? 'text-red-600'
                           : 'text-yellow-600'
                     }`}
                   >
-                    {job.status === 'completed' ? (
+                    {job.status === 'completed' && !(job.progress.failed || 0) ? (
                       <FaCheckCircle />
                     ) : job.status === 'failed' ? (
                       <IoCloseSharp />
                     ) : (
                       <IoWarningOutline />
                     )}
+                    <span className="text-xs">
+                      {job.status === 'failed'
+                        ? 'Failed'
+                        : job.status === 'completed'
+                          ? job.progress.failed
+                            ? 'Partial'
+                            : 'Complete'
+                          : job.status}
+                    </span>
                   </div>
                 </TableCell>
                 <TableCell className="font-mono">
                   {job.progress
-                    ? `${job.progress.completed || 0}/${job.progress.total || 0}`
+                    ? job.progress.requested !== undefined
+                      ? `${job.progress.obtained || 0} obtidas / ${job.progress.requested} pedidas / ${job.progress.failed || 0} falhadas`
+                      : `${job.progress.completed || 0}/${job.progress.total || 0}`
                     : 'n/a'}
                 </TableCell>
                 <TableCell>

@@ -23,24 +23,19 @@ export function useLibraryJobStorage() {
   }, [])
 
   const handleSaveToIndexDB = async (jobId: string) => {
-    try {
-      const result = await getLibrarySyncResult(jobId)
+    const result = await getLibrarySyncResult(jobId)
+    const savedAt = Date.now()
 
-      // Apaga todos os jobs anteriores
+    await db.transaction('rw', db.libraryJobs, async () => {
       await db.libraryJobs.clear()
-
-      // Guarda só o novo
       await db.libraryJobs.put({
         jobId,
         data: result,
-        savedAt: Date.now(),
+        savedAt,
       })
+    })
 
-      // Atualiza o estado para mostrar só este
-      setSavedJobs({ [jobId]: Date.now() })
-    } catch (e) {
-      console.error('Error saving to IndexDB:', e)
-    }
+    setSavedJobs({ [jobId]: savedAt })
   }
 
   return {

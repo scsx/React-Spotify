@@ -47,6 +47,14 @@ export default function LibraryJobs() {
     loadJobs()
   }, [])
 
+  useEffect(() => {
+    if (!jobId || (currentJobStatus !== 'completed' && currentJobStatus !== 'failed')) return
+
+    getLibraryJobs()
+      .then(setJobs)
+      .catch((e) => console.error('Error refreshing jobs:', e))
+  }, [jobId, currentJobStatus])
+
   const handlePreview = async (jobId: string) => {
     setLoading(true)
     try {
@@ -101,6 +109,15 @@ export default function LibraryJobs() {
     } catch (e) {
       console.error('Error downloading job:', e)
       alert('Failed to download job data.')
+    }
+  }
+
+  const handleSaveJobToIndexDB = async (jobId: string) => {
+    try {
+      await handleSaveToIndexDB(jobId)
+    } catch (e) {
+      console.error('Error saving to IndexDB:', e)
+      alert('Failed to save job data to browser storage.')
     }
   }
 
@@ -161,7 +178,7 @@ export default function LibraryJobs() {
         savedJobs={savedJobs}
         onPreview={handlePreview}
         onDelete={handleDeleteJob}
-        onSaveToIndexDB={handleSaveToIndexDB}
+        onSaveToIndexDB={handleSaveJobToIndexDB}
         onDownloadJob={handleDownloadJob}
       />
     </div>
