@@ -25,6 +25,7 @@ const DiscoverWeeklyPlaylist = () => {
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
           onLoad={() => setIframeLoading(false)}
+          title="Discover Weekly Playlist"
         ></iframe>
       </div>
       <div className="w-1/3">
@@ -33,11 +34,12 @@ const DiscoverWeeklyPlaylist = () => {
           Spotify-owned editorial playlists.
         </Text>
         <Text variant="h3" as="p" className="leading-normal">
-          Check the embed or{' '}
+          This is an embedded version.
+        </Text>
+        <Text variant="h3" as="p" className="leading-normal">
           <Hyperlink href="https://open.spotify.com/playlist/37i9dQZEVXcTkNtHwiM24j?si=ba49edd40d6c49d5">
-            open in Spotify
+            Open in Spotify
           </Hyperlink>
-          .
         </Text>
       </div>
     </div>

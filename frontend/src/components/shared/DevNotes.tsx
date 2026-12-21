@@ -73,16 +73,8 @@ const DevNotes = () => {
           <Text variant="h3" as="h2" id="ai" className="font-bold pt-10 -mt-10 mb-4">
             AI
           </Text>
-          <Text className="mb-4">Query for AI:</Text>
           <Text>
-            Tenho um projecto que se liga à API do Spotify e LastFM. É um monorepo com /api para o
-            backend, usa express para as chamadas às APIs e faz a auth PKCE e com /frontend para o
-            frontend, usa react e tailwindcss. Estou a simular https em
-            https://spotify-clone.local:5173 com mkcert e uso Loki para guardar a sessão no backend.
-            Dá repostas curtas a maior parte do tempo porque só quero o código e explica quando te
-            pedir detalhes. Nunca ponhas estilos como cores, sombras, rounded, etc, sem eu eu pedir.
-            Fala sempre português comigo e o código é todo em inglês. Nunca uses canvas. Diz só sim
-            ou não se percebeste para te fazer mais perguntas.
+            Tech description missing.
           </Text>
         </li>
 
@@ -137,7 +129,7 @@ const DevNotes = () => {
               <span className="text-red-500">Red</span> LastFM API content.
             </Text>
             <Text as="li">
-              <span className="text-blue-500">Blue</span> User actions.
+              <span className="text-blue-500">Blue</span> User info.
             </Text>
           </ul>
         </li>

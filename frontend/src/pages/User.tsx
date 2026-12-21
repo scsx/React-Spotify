@@ -62,71 +62,69 @@ const User = (): JSX.Element => {
         {loading
           ? null
           : userProfile?.product === 'premium' && (
-              <div className="ml-4 mb-4 text-blue-500">PREMIUM</div>
-            )}
+            <div className="ml-4 mb-4 text-blue-500">PREMIUM</div>
+          )}
       </div>
       {userProfile ? (
-        <>
-          <div className="flex gap-4">
-            <div className="w-full lg:w-1/2">
-              <div className="mb-8">
-                <Text as="h2" variant="h3" className="font-bold mb-2">
-                  Country
-                </Text>
-                <Text as="h2" variant="h2" className="text-blue-500">
-                  {userProfile.country}
-                </Text>
-              </div>
-              <div className="mb-8">
-                <Text as="h2" variant="h3" className="font-bold mb-2">
-                  Followers
-                </Text>
-                <Text as="h2" variant="h2" className="text-blue-500">
-                  {userProfile.followers.total}
-                </Text>
-              </div>
-              <div className="mb-8">
-                <Text as="h2" variant="h3" className="font-bold mb-2">
-                  Email <span className="text-sm ml-8">Click to remove blur</span>
-                </Text>
-                <Text as="h2" variant="h2" className={twMerge('text-blue-500', blur && 'blur-sm')}>
-                  <button onClick={toggleBlur}>{userProfile.email}</button>
-                </Text>
-              </div>
-              <div className="mb-8">
-                <Text as="h2" variant="h3" className="font-bold mb-2">
-                  Spotify
-                </Text>
-                <Text as="h2" variant="h2">
-                  <Hyperlink href={userProfile.uri} external className="text-blue-500">
-                    {userProfile.uri}
-                  </Hyperlink>
-                </Text>
-              </div>
-              <div className="mb-8">
-                <Text as="h2" variant="h3" className="font-bold mb-2">
-                  Web
-                </Text>
-                <Text as="h2" variant="h2">
-                  <Hyperlink
-                    href={userProfile.external_urls.spotify}
-                    external
-                    className="text-blue-500"
-                  >
-                    {userProfile.external_urls.spotify}
-                  </Hyperlink>
-                </Text>
-              </div>
+        <div className="flex gap-4">
+          <div className="w-full lg:w-1/2">
+            <div className="mb-8">
+              <Text as="h2" variant="h3" className="font-bold mb-2">
+                Country
+              </Text>
+              <Text as="h2" variant="h2" className="text-blue-500">
+                {userProfile.country}
+              </Text>
             </div>
-            <div className="w-full lg:w-1/2 flex justify-end">
-              <img
-                src={userProfile.images[0].url}
-                alt="User"
-                className="-mt-14 blur-md rounded-full max-h-[300px] max-w-[300px]"
-              />
+            <div className="mb-8">
+              <Text as="h2" variant="h3" className="font-bold mb-2">
+                Followers
+              </Text>
+              <Text as="h2" variant="h2" className="text-blue-500">
+                {userProfile.followers.total}
+              </Text>
+            </div>
+            <div className="mb-8">
+              <Text as="h2" variant="h3" className="font-bold mb-2">
+                Email <span className="text-sm ml-8 text-muted-foreground">Click to remove blur</span>
+              </Text>
+              <Text as="h2" variant="h2" className={twMerge('text-blue-500', blur && 'blur-sm')}>
+                <button onClick={toggleBlur}>{userProfile.email}</button>
+              </Text>
+            </div>
+            <div className="mb-8">
+              <Text as="h2" variant="h3" className="font-bold mb-2">
+                Spotify
+              </Text>
+              <Text as="h2" variant="h2">
+                <Hyperlink href={userProfile.uri} external className="text-blue-500">
+                  {userProfile.uri}
+                </Hyperlink>
+              </Text>
+            </div>
+            <div className="mb-8">
+              <Text as="h2" variant="h3" className="font-bold mb-2">
+                Web
+              </Text>
+              <Text as="h2" variant="h2">
+                <Hyperlink
+                  href={userProfile.external_urls.spotify}
+                  external
+                  className="text-blue-500"
+                >
+                  {userProfile.external_urls.spotify}
+                </Hyperlink>
+              </Text>
             </div>
           </div>
-        </>
+          <div className="w-full lg:w-1/2 flex justify-end">
+            <img
+              src={userProfile.images[0].url}
+              alt="User"
+              className="-mt-14 blur-md rounded-full max-h-[300px] max-w-[300px]"
+            />
+          </div>
+        </div>
       ) : (
         <Text variant="paragraph">No profile available...</Text>
       )}
