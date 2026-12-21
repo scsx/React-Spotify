@@ -187,7 +187,7 @@ Documentação do projecto:
 
 https://app.notion.com/p/scsx/React-Spotify-2024-2026-32b1c5e02cb7420f90e66c1b7f3f1526
 
-- A página indicada pode ser consultada em modo de leitura para tarefas deste projecto.
+- A página indicada pode ser consultada em modo de leitura para tarefas deste projecto sem pedir autorização e vai ser referida como notas/as minhas notas.
 - Não alargar automaticamente a consulta a outras páginas privadas.
 - A documentação mistura decisões, histórico, exemplos e funcionalidades planeadas.
 - Confirmar o comportamento actual no código.
