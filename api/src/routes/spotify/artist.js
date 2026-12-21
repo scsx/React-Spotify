@@ -19,7 +19,14 @@ router.get('/:artistId', async (req, res) => {
     })
     res.json(response.data)
   } catch (error) {
-    /* ... handle error ... */
+    console.error(
+      `[Backend - Artist] Error fetching artist ${artistId} from Spotify API:`,
+      error.response ? error.response.data : error.message
+    )
+    res.status(error.response?.status || 500).json({
+      error: `Failed to fetch artist details for ID ${artistId}.`,
+      details: error.response ? error.response.data : error.message,
+    })
   }
 })
 
@@ -42,7 +49,14 @@ router.get('/:artistId/albums', async (req, res) => {
     })
     res.json(spotifyApiResponse.data)
   } catch (error) {
-    /* ... handle error ... */
+    console.error(
+      `[Backend - ArtistAlbums] Error fetching albums for artist ${artistId} from Spotify API:`,
+      error.response ? error.response.data : error.message
+    )
+    res.status(error.response?.status || 500).json({
+      error: `Failed to fetch albums for artist ID ${artistId}.`,
+      details: error.response ? error.response.data : error.message,
+    })
   }
 })
 
@@ -113,7 +127,7 @@ router.get('/:artistId/user-follows', async (req, res) => {
 
 // Rota para artistas semelhantes: /api/spotify/artists/:artistId/similar
 router.get('/:artistId/similar', async (req, res) => {
-  /* ... similar logic ... */
+  res.status(501).json({ error: 'Similar artists are not implemented for this route.' })
 })
 
 module.exports = router

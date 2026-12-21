@@ -15,6 +15,9 @@ export function useLibraryJobSync() {
   const [currentJobProgress, setCurrentJobProgress] = useState<{
     completed: number
     total: number
+    requested?: number
+    obtained?: number
+    failed?: number
     message?: string
   } | null>(null)
   const pollRef = useRef<number | null>(null)
@@ -30,6 +33,7 @@ export function useLibraryJobSync() {
         setCurrentJobProgress(data.progress || null)
 
         if (data.status === 'completed') {
+          setCurrentJobProgress(data.progress || null)
           setCurrentJobStatus('completed')
           if (pollRef.current) window.clearInterval(pollRef.current)
         } else if (data.status === 'failed') {

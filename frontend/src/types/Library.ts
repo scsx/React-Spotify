@@ -33,7 +33,13 @@ export type TLibraryJobRecord = {
 export type TLibraryJob = {
   id: string
   status: 'queued' | 'running' | 'completed' | 'failed'
-  progress: { completed: number; total: number }
+  progress: {
+    completed: number
+    total: number
+    requested?: number
+    obtained?: number
+    failed?: number
+  }
   createdAt: number
   updatedAt: number
   resultPath?: string
@@ -45,7 +51,14 @@ export type TLibraryJobsTableProps = {
   jobs: TLibraryJob[]
   jobId: string | null
   currentJobStatus: 'idle' | 'running' | 'completed' | 'failed'
-  currentJobProgress: { completed: number; total: number; message?: string } | null
+  currentJobProgress: {
+    completed: number
+    total: number
+    requested?: number
+    obtained?: number
+    failed?: number
+    message?: string
+  } | null
   loading: boolean
   savedJobs: Record<string, number>
   onPreview: (jobId: string) => void

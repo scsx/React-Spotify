@@ -191,6 +191,13 @@ async function runSyncJob(jobId, playlists, accessToken, options = {}) {
   updateJob(jobId, {
     status: 'completed',
     resultPath,
+    progress: {
+      completed: results.length,
+      total: playlists.length,
+      requested: playlists.length,
+      obtained: results.length,
+      failed: errors.length,
+    },
     updatedAt: Date.now(),
   })
 
