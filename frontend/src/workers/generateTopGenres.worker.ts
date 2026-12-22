@@ -1,22 +1,8 @@
 import { TTLibraryTopGenres } from '@/types/Library'
-import Dexie from 'dexie'
+import { db } from '@/lib/index-db'
 
 import { getLocalSkileyTracks } from '@/services/skiley/getLocalSkileyTracks'
 import { getTopGenres } from '@/services/skiley/getTopGenres'
-
-// Initialize IndexedDB connection in worker
-class WorkerDatabase extends Dexie {
-  topGenres!: Dexie.Table<TTLibraryTopGenres>
-
-  constructor() {
-    super('react-spotify')
-    this.version(2).stores({
-      topGenres: 'id',
-    })
-  }
-}
-
-const db = new WorkerDatabase()
 
 self.onmessage = async () => {
   try {
