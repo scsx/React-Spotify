@@ -8,7 +8,7 @@ import { Wordcloud } from '@visx/wordcloud'
 import Loading from '@/components/shared/Loading'
 import Text from '@/components/shared/Text'
 
-type WordData = {
+type TWordData = {
   text: string
   value: number
 }
@@ -20,7 +20,7 @@ const GenresPageLayout = () => {
   const HEIGHT = 600
 
   // Convert to wordcloud format
-  const words: WordData[] = useMemo(
+  const words: TWordData[] = useMemo(
     () => topGenres.map((g) => ({ text: g.genre, value: g.count })),
     [topGenres]
   )
@@ -34,7 +34,7 @@ const GenresPageLayout = () => {
     })
   }, [words])
 
-  const fontSizeSetter = useCallback((word: WordData) => fontScale(word.value), [fontScale])
+  const fontSizeSetter = useCallback((word: TWordData) => fontScale(word.value), [fontScale])
 
   // Map to get count for each genre
   const wordCountMap = useMemo(() => {

@@ -8,11 +8,11 @@ import { Badge } from '@/components/ui/badge'
 
 import spotifySearch from '@/services/spotify/spotifySearch'
 
-type GenresFinderLayoutProps = {
+type TGenresFinderLayoutProps = {
   genresNames: string
 }
 
-const GenresFinderLayout = ({ genresNames }: GenresFinderLayoutProps): JSX.Element => {
+const GenresFinderLayout = ({ genresNames }: TGenresFinderLayoutProps): JSX.Element => {
   const initialArtistState: TSpotifyArtist[] = []
 
   const [spotifyGenres, setSpotifyGenres] = useState<string[]>([])

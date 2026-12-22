@@ -4,12 +4,12 @@ import { NavigationMenuItem } from '@/components/ui/navigation-menu'
 
 import { HEADER_NAV_ITEMS } from './headerNavItems'
 
-type NavLinkClassNameFn = (props: { isActive: boolean }) => string
+type TNavLinkClassNameFn = (props: { isActive: boolean }) => string
 
 const navItems = Object.values(HEADER_NAV_ITEMS)
 
 const HeaderNav = (): JSX.Element => {
-  const linkClasses: NavLinkClassNameFn = ({ isActive }) => {
+  const linkClasses: TNavLinkClassNameFn = ({ isActive }) => {
     return (
       'group inline-flex w-max items-center justify-center rounded-sm px-4 py-1 text-sm transition-colors ' +
       (isActive

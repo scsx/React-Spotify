@@ -9,12 +9,12 @@ import Text from '@/components/shared/Text'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 
-interface AlbumCardProps {
+interface TAlbumCardProps {
   album: TSpotifyAlbum
   showArtist?: boolean
 }
 
-const AlbumCard: React.FC<AlbumCardProps> = ({ album, showArtist = false }): JSX.Element => {
+const AlbumCard: React.FC<TAlbumCardProps> = ({ album, showArtist = false }): JSX.Element => {
   return (
     <Hyperlink href={`/albums/${album.id}`} className="block !no-underline group">
       <Card className="flex flex-col [&_*]:no-underline group-hover:bg-gray-200 dark:group-hover:bg-black">

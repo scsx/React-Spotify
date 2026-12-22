@@ -19,7 +19,7 @@ import AlbumCard from '../Album/AlbumCard'
 import AlbumsAndBioMembers from './AlbumsAndBioMembers'
 import CoverMosaic from './CoverMosaic'
 
-type AlbumsAndBioProps = {
+type TAlbumsAndBioProps = {
   artistName: string
   artistURI: string
 }
@@ -39,7 +39,7 @@ const IconLink = ({ href, children }: TIconLinkProps) => {
   )
 }
 
-const AlbumsAndBio: React.FC<AlbumsAndBioProps> = ({ artistName, artistURI }): JSX.Element => {
+const AlbumsAndBio: React.FC<TAlbumsAndBioProps> = ({ artistName, artistURI }): JSX.Element => {
   const { artistId } = useParams<string>()
   const [albums, setAlbums] = useState<TSpotifyAlbum[] | []>([])
   const [singles, setSingles] = useState<TSpotifyAlbum[] | []>([])
