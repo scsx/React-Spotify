@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 
-interface UserLoggedInProps {
+interface TUserLoggedInProps {
   user: TSpotifyUser | null
   logout: () => void
 }
@@ -31,7 +31,7 @@ const getUserInitials = (
   return id || 'U'
 }
 
-const UserLoggedIn = ({ user, logout }: UserLoggedInProps): JSX.Element => {
+const UserLoggedIn = ({ user, logout }: TUserLoggedInProps): JSX.Element => {
   const initials = user ? getUserInitials(user.display_name, user.id) : 'U'
 
   return (

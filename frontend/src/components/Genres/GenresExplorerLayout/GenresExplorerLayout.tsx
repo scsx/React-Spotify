@@ -8,11 +8,11 @@ import { Badge } from '@/components/ui/badge'
 
 import spotifySearch from '@/services/spotify/spotifySearch'
 
-type GenresFinderLayoutProps = {
+type TGenresExplorerLayoutProps = {
   genresNames: string
 }
 
-const GenresFinderLayout = ({ genresNames }: GenresFinderLayoutProps): JSX.Element => {
+const GenresExplorerLayout = ({ genresNames }: TGenresExplorerLayoutProps): JSX.Element => {
   const initialArtistState: TSpotifyArtist[] = []
 
   const [spotifyGenres, setSpotifyGenres] = useState<string[]>([])
@@ -49,26 +49,26 @@ const GenresFinderLayout = ({ genresNames }: GenresFinderLayoutProps): JSX.Eleme
         }
       }
 
-      fetchSpotifyArtistsByGenre()
+      void fetchSpotifyArtistsByGenre()
     }
   }, [spotifyGenres])
 
   return (
     <div className="genres__results mt-4">
       <div className="genres__spotify">
-        <h3 className="text-xl mb-4">
+        <h3 className="text-xl mb-8">
           <FaSpotify className="inline-block text-primary mr-1" /> Spotify Results for{' '}
-          {spotifyGenres.map((genre, index) => (
-            <Badge key={index} variant="outline" className="font-normal text-sm">
+          {spotifyGenres.map((genre) => (
+            <Badge key={genre} variant="outline" className="font-normal text-md">
               {genre}
             </Badge>
           ))}
         </h3>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {artistsSpotify.length > 0 &&
             artistsSpotify.map((artist) => (
-              <CardArtist key={artist.id} artist={artist} classes="mb-1 col-span-2 md:col-span-1" />
+              <CardArtist key={artist.id} artist={artist} classes="mb-1" />
             ))}
         </div>
       </div>
@@ -77,4 +77,4 @@ const GenresFinderLayout = ({ genresNames }: GenresFinderLayoutProps): JSX.Eleme
   )
 }
 
-export default GenresFinderLayout
+export default GenresExplorerLayout

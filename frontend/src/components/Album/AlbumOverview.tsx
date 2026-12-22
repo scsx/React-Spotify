@@ -43,12 +43,12 @@ const formatReleaseDate = (dateString: string) => {
   }
 }
 
-interface AlbumOverviewProps {
+interface TAlbumOverviewProps {
   album: TSpotifyAlbum
   availableInPT: boolean
 }
 
-const AlbumOverview: React.FC<AlbumOverviewProps> = ({ album, availableInPT }) => {
+const AlbumOverview: React.FC<TAlbumOverviewProps> = ({ album, availableInPT }) => {
   const totalDuration = formatTotalDuration(album)
   const releaseDate = formatReleaseDate(album.release_date)
 

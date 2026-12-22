@@ -1,93 +1,105 @@
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 
+import { useAllGenres } from '@/hooks/useAllGenres'
 import { useTopGenres } from '@/hooks/useTopGenres'
 import { scaleLog } from '@visx/scale'
-import { Text as VisxText } from '@visx/text'
-import { Wordcloud } from '@visx/wordcloud'
 
 import Loading from '@/components/shared/Loading'
 import Text from '@/components/shared/Text'
 
-type WordData = {
-  text: string
-  value: number
+type Genre = {
+  genre: string
+  count: number
 }
 
-const GenresPageLayout = () => {
-  const { topGenres, isLoading } = useTopGenres()
-
-  const WIDTH = 1000
-  const HEIGHT = 600
-
-  // Convert to wordcloud format
-  const words: WordData[] = useMemo(
-    () => topGenres.map((g) => ({ text: g.genre, value: g.count })),
-    [topGenres]
+const GenresList = ({ genres }: { genres: Genre[] }) => {
+  const sortedGenres = useMemo(
+    () => [...genres].sort((a, b) => b.count - a.count),
+    [genres]
   )
 
-  // Font scale
   const fontScale = useMemo(() => {
-    const values = words.map((w) => w.value)
+    const values = sortedGenres.map((genre) => genre.count)
+    if (values.length === 0 || Math.min(...values) === Math.max(...values)) return null
+
     return scaleLog({
       domain: [Math.min(...values), Math.max(...values)],
       range: [16, 48],
     })
-  }, [words])
-
-  const fontSizeSetter = useCallback((word: WordData) => fontScale(word.value), [fontScale])
-
-  // Map to get count for each genre
-  const wordCountMap = useMemo(() => {
-    return new Map(topGenres.map((g) => [g.genre, g.count]))
-  }, [topGenres])
-
-  if (isLoading) return <Loading />
-
-  if (topGenres.length === 0) return <Text>No genres found</Text>
+  }, [sortedGenres])
 
   return (
-    <div className="pt-16">
-      <Text variant="h2" className="mb-8">
-        Top Genres
-      </Text>
-
-      <div className="w-full flex justify-center">
-        <Wordcloud
-          words={words}
-          width={WIDTH}
-          height={HEIGHT}
-          fontSize={fontSizeSetter}
-          font="system-ui, -apple-system, sans-serif"
-          padding={12}
-          random={() => 0.5}
+    <div className="flex w-full flex-wrap gap-x-6 gap-y-2">
+      {sortedGenres.map((genre) => (
+        <span
+          key={genre.genre}
+          className="inline-block max-w-full break-words text-center font-light text-primary"
+          style={{
+            fontSize: `${(fontScale ? fontScale(genre.count) : 32) * 1.15}px`,
+            overflowWrap: 'anywhere',
+          }}
         >
-          {(cloudWords) =>
-            cloudWords
-              .filter((w): w is typeof w & { text: string } => w.text != null)
-              .map((w) => (
-                <VisxText
-                  key={w.text}
-                  fill="currentColor"
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  style={{
-                    fontSize: `${w.size}px`,
-                    fontFamily: w.font,
-                    fontWeight: 500,
-                    opacity: 0.8,
-                  }}
-                  transform={`translate(${w.x}, ${w.y})`}
-                >
-                  {`${w.text} (${(wordCountMap.get(w.text) ?? 0).toString()})`}
-                </VisxText>
-              ))
-          }
-        </Wordcloud>
-      </div>
+          {genre.genre}{' '}
+          <span className="whitespace-nowrap text-[0.5em] text-white">
+            {genre.count}
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
 
-      <Text variant="paragraph" color="muted" className="mt-4 text-sm">
-        {words.length} géneros
+const GenresPageLayout = () => {
+  const { topGenres, isLoading: isLoadingTopGenres } = useTopGenres()
+  const {
+    allGenres,
+    isLoading: isLoadingAllGenres,
+    error,
+  } = useAllGenres()
+
+  let topGenresContent = <Text>No genres found</Text>
+
+  if (isLoadingTopGenres) {
+    topGenresContent = <Loading />
+  } else if (topGenres.length > 0) {
+    topGenresContent = <GenresList genres={topGenres} />
+  }
+
+  let allGenresContent = null
+
+  if (isLoadingAllGenres) {
+    allGenresContent = <Loading />
+  } else if (allGenres.length > 0) {
+    allGenresContent = (
+      <ul className="columns-2 gap-6 md:columns-3 lg:columns-4">
+        {[...allGenres]
+          .sort((a, b) => a.genre.localeCompare(b.genre))
+          .map(({ genre, count }) => (
+            <li key={genre} className="mb-2 break-inside-avoid break-words">
+              {genre}{' '}
+              <span className="text-sm text-muted-foreground">({count})</span>
+            </li>
+          ))}
+      </ul>
+    )
+  } else if (!error) {
+    allGenresContent = <Text>No genres found</Text>
+  }
+
+  return (
+    <div className="pt-8">
+      <Text variant="h3" className="mb-8">
+        Top {topGenres.length || 30} genres
       </Text>
+
+      {topGenresContent}
+
+      <Text variant="h3" className="mb-8 mt-16">
+        All {allGenres.length} genres
+      </Text>
+
+      {error && <Text>{error}</Text>}
+      {allGenresContent}
     </div>
   )
 }

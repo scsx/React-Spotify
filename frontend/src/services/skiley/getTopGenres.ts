@@ -2,7 +2,7 @@ import type { TSkileyLikedSong } from '@/types/SkileyTrack'
 
 export async function getTopGenres(
   songs: TSkileyLikedSong[] | null | undefined,
-  limit: number = 10
+  limit?: number
 ): Promise<{ genre: string; count: number }[]> {
   if (!songs || songs.length === 0) {
     return []

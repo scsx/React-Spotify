@@ -1,28 +1,27 @@
 import { useEffect, useState } from 'react'
+import { liveQuery } from 'dexie'
 
 import { db } from '@/lib/index-db'
 
-export function useTopGenres() {
+export function useTopGenres(limit = 30) {
   const [topGenres, setTopGenres] = useState<{ genre: string; count: number }[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const loadGenres = async () => {
-      try {
-        const result = await db.topGenres.get('latest')
-        if (result) {
-          setTopGenres(result.genres)
-        }
-      } catch (error) {
+    const subscription = liveQuery(() => db.topGenres.get('latest')).subscribe({
+      next: (result) => {
+        setTopGenres((result?.genres ?? []).slice(0, limit))
+        setIsLoading(false)
+      },
+      error: (error) => {
         console.error('Error loading top genres:', error)
         setTopGenres([])
-      } finally {
         setIsLoading(false)
-      }
-    }
+      },
+    })
 
-    loadGenres()
-  }, [])
+    return () => subscription.unsubscribe()
+  }, [limit])
 
   return { topGenres, isLoading }
 }

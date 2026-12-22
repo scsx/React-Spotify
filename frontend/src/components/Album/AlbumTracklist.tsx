@@ -15,12 +15,12 @@ import {
 
 import { formatTrackDuration } from '@/lib/format-track-duration'
 
-interface TracklistProps {
+interface TTracklistProps {
   tracks: TSpotifyTrack[]
   availableInPT: boolean
 }
 
-const AlbumTracklist: React.FC<TracklistProps> = ({ tracks, availableInPT }) => {
+const AlbumTracklist: React.FC<TTracklistProps> = ({ tracks, availableInPT }) => {
   if (!tracks || tracks.length === 0) {
     return <div>No tracks found</div>
   }

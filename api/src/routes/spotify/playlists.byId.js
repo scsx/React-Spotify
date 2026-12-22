@@ -2,25 +2,17 @@
 Rotas que usam ID direto:
  */
 
-const { SPOTIFY_API_BASE } = require('../../utils/constants-api')
 const express = require('express')
 const router = express.Router()
-const axios = require('axios')
 const { requireSpotifyAccessToken } = require('../../utils/spotifyAuthMiddleware')
+const { fetchPlaylistDetails } = require('../../services/spotifyPlaylistDetails')
 
 router.use(requireSpotifyAccessToken)
-
-async function fetchFullPlaylistDetails(playlistId, accessToken) {
-  const response = await axios.get(`${SPOTIFY_API_BASE}/playlists/${playlistId}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  })
-  return response.data
-}
 
 // GET /api/spotify/playlists/:playlistId
 router.get('/:playlistId', async (req, res) => {
   try {
-    const data = await fetchFullPlaylistDetails(req.params.playlistId, req.spotifyAccessToken)
+    const data = await fetchPlaylistDetails(req.params.playlistId, req.spotifyAccessToken)
     res.json(data)
   } catch (error) {
     res.status(error.response?.status || 500).json(error.response?.data || error.message)
@@ -47,7 +39,7 @@ router.post('/by-ids', async (req, res) => {
     const batchResults = await Promise.all(
       batch.map(async (id) => {
         try {
-          return await fetchFullPlaylistDetails(id, req.spotifyAccessToken)
+          return await fetchPlaylistDetails(id, req.spotifyAccessToken)
         } catch (e) {
           errors.push({ id, error: e.response?.data || e.message })
           return null
