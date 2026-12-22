@@ -42,7 +42,6 @@ const AlbumsAndBioMembers = ({ artistMembers }: TAlbumsAndBioMembersProps): JSX.
                 </div>
                 <div className="flex-1">
                   <Text variant="h4" className="mb-2">
-                    {/* TODO: pode nao haver id */}
                     <Hyperlink variant="title" href={`/artists/person/${member.id}`}>
                       {member.name}
                     </Hyperlink>
