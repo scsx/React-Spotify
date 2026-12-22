@@ -2,22 +2,11 @@ import { NavLink } from 'react-router-dom'
 
 import { NavigationMenuItem } from '@/components/ui/navigation-menu'
 
+import { HEADER_NAV_ITEMS } from './headerNavItems'
+
 type NavLinkClassNameFn = (props: { isActive: boolean }) => string
 
-type NavItem = {
-  to: string
-  label: string
-}
-
-const navItems: NavItem[] = [
-  { to: '/artists', label: 'Artists' },
-  { to: '/albums', label: 'Albums' },
-  { to: '/tracks', label: 'Tracks' },
-  { to: '/playlists', label: 'Playlists' },
-  { to: '/genres', label: 'Genres' },
-  { to: '/duplicates', label: 'Duplicates' },
-  { to: '/library', label: 'Library' },
-]
+const navItems = Object.values(HEADER_NAV_ITEMS)
 
 const HeaderNav = (): JSX.Element => {
   const linkClasses: NavLinkClassNameFn = ({ isActive }) => {
