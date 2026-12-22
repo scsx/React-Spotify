@@ -12,14 +12,17 @@ self.onmessage = async () => {
     const skileyData = await getLocalSkileyTracks()
     console.log(`[Worker] Loaded ${skileyData.length} Skiley songs`)
 
-    // 2. Call getTopGenres() function
-    const topGenres = await getTopGenres(skileyData, 30)
+    // 2. Calculate the complete ordered genre list once
+    const allGenres = await getTopGenres(skileyData)
+    const topGenres = allGenres.slice(0, 30)
     console.log('[Worker] Top genres calculated:', topGenres)
 
     // 3. Save to topGenres table in IndexedDB
     const result: TTLibraryTopGenres = {
       id: 'latest',
       genres: topGenres,
+      allGenres,
+      status: 'complete',
       updatedAt: Date.now(),
     }
 
@@ -34,6 +37,15 @@ self.onmessage = async () => {
     })
   } catch (error) {
     console.error('[Worker] Error:', error)
+    const existing = await db.topGenres.get('latest').catch(() => undefined)
+    await db.topGenres.put({
+      id: 'latest',
+      genres: existing?.genres ?? [],
+      allGenres: existing?.allGenres,
+      status: 'error',
+      error: error instanceof Error ? error.message : 'Unknown error',
+      updatedAt: Date.now(),
+    }).catch(() => undefined)
     self.postMessage({
       success: false,
       error: error instanceof Error ? error.message : 'Unknown error',

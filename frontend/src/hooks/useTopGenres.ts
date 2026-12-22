@@ -3,14 +3,14 @@ import { liveQuery } from 'dexie'
 
 import { db } from '@/lib/index-db'
 
-export function useTopGenres() {
+export function useTopGenres(limit = 30) {
   const [topGenres, setTopGenres] = useState<{ genre: string; count: number }[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     const subscription = liveQuery(() => db.topGenres.get('latest')).subscribe({
       next: (result) => {
-        setTopGenres(result?.genres ?? [])
+        setTopGenres((result?.genres ?? []).slice(0, limit))
         setIsLoading(false)
       },
       error: (error) => {
@@ -21,7 +21,7 @@ export function useTopGenres() {
     })
 
     return () => subscription.unsubscribe()
-  }, [])
+  }, [limit])
 
   return { topGenres, isLoading }
 }
