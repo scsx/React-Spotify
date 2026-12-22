@@ -82,7 +82,14 @@ const AdvancedTracklistDetail = ({
             )}
           </div>
           <div className="pl-4 mb-1">
-            <Text className="mb-2 !leading-tight text-lg">{track.albumName}</Text>
+            <Text className="mb-2 !leading-tight text-lg">
+              <Hyperlink
+                href={`/albums/${getSpotifyIdFromUrl(track.albumUrl)}`}
+                variant="title"
+              >
+                {track.albumName}
+              </Hyperlink>
+            </Text>
             <Text className="leading-none" color="muted">
               {track.albumRecordLabel}, {track.albumReleaseDate}
             </Text>

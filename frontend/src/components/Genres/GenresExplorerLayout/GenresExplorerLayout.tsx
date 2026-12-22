@@ -59,7 +59,7 @@ const GenresExplorerLayout = ({ genresNames }: TGenresExplorerLayoutProps): JSX.
         <h3 className="text-xl mb-8">
           <FaSpotify className="inline-block text-primary mr-1" /> Spotify Results for{' '}
           {spotifyGenres.map((genre) => (
-            <Badge key={genre} variant="outline" className="font-normal text-md">
+            <Badge key={genre} variant="default" className="font-normal text-base">
               {genre}
             </Badge>
           ))}

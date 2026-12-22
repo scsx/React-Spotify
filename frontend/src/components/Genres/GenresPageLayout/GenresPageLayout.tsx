@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { useAllGenres } from '@/hooks/useAllGenres'
 import { useTopGenres } from '@/hooks/useTopGenres'
 
+import Hyperlink from '@/components/shared/Hyperlink'
 import Loading from '@/components/shared/Loading'
 import Text from '@/components/shared/Text'
 
@@ -43,13 +44,19 @@ const GenresList = ({ genres, totalTracks }: GenresListProps) => {
             className="grid grid-cols-[6rem_minmax(0,1fr)_4rem] items-center gap-3 sm:grid-cols-[11rem_minmax(0,1fr)_4rem]"
           >
             <span className="break-words text-right text-sm">
-              {genre}
+              <Hyperlink
+                href={`/genres/spotify:${encodeURIComponent(genre)}`}
+                variant="title"
+                className="break-words text-right text-sm"
+              >
+                {genre}
+              </Hyperlink>
             </span>
 
             <div className="relative h-6 bg-muted">
               <div
                 aria-hidden="true"
-                className="h-full bg-primary"
+                className="h-full bg-gradient-to-r from-green-100 to-primary dark:from-white dark:to-primary"
                 style={{ width: `${width}%` }}
               />
               <span className="absolute inset-y-0 right-2 flex items-center px-1 text-xs tabular-nums text-foreground">
@@ -101,7 +108,12 @@ const GenresPageLayout = () => {
           .sort((a, b) => a.genre.localeCompare(b.genre))
           .map(({ genre, count }) => (
             <li key={genre} className="mb-2 break-inside-avoid break-words">
-              {genre}{' '}
+              <Hyperlink
+                href={`/genres/spotify:${encodeURIComponent(genre)}`}
+                variant="title"
+              >
+                {genre}
+              </Hyperlink>{' '}
               <span className="text-sm text-muted-foreground">({count})</span>
             </li>
           ))}
