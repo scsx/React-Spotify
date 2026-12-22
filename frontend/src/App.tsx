@@ -34,7 +34,7 @@ import Footer from './components/shared/Footer'
 import { ThemeProvider } from './contexts/ThemeProvider'
 import './globals.css'
 import Artist from './pages/ArtistDetail'
-import GenresFinder from './pages/GenresFinder'
+import GenresExplorer from './pages/GenresExplorer'
 import Genres from './pages/GenresPage'
 import Homepage from './pages/Homepage'
 import Playlists from './pages/PlaylistsPage'
@@ -101,7 +101,7 @@ const App: React.FC = () => {
               <Route path="/user" element={<User />} />
               <Route path="/genres" element={<Outlet />}>
                 <Route index element={<Genres />} />
-                <Route path=":genresNames" element={<GenresFinder />} />
+                <Route path=":genresNames" element={<GenresExplorer />} />
               </Route>
             </Route>
 

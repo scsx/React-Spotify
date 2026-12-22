@@ -1,10 +1,10 @@
 import { useParams } from 'react-router-dom'
 
-import GenresFinderLayout from '@/components/Genres/GenresFinderLayout/GenresFinderLayout'
+import GenresExplorerLayout from '@/components/Genres/GenresExplorerLayout/GenresExplorerLayout'
 import Hyperlink from '@/components/shared/Hyperlink'
 import Text from '@/components/shared/Text'
 
-const GenresFinder = (): JSX.Element => {
+const GenresExplorer = (): JSX.Element => {
   const { genresNames } = useParams()
 
   return (
@@ -21,9 +21,9 @@ const GenresFinder = (): JSX.Element => {
         </Hyperlink>
       </div>
 
-      <GenresFinderLayout genresNames={genresNames ?? ''} />
+      <GenresExplorerLayout genresNames={genresNames ?? ''} />
     </div>
   )
 }
 
-export default GenresFinder
+export default GenresExplorer
