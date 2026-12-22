@@ -1,7 +1,7 @@
 {
-  "name": "lastfm-proxy-api",
+  "name": "react-spotify-api",
   "version": "1.0.0",
-  "description": "Proxy server for Last.FM API to protect API key",
+  "description": "Spotify application API server",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

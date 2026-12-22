@@ -5,7 +5,6 @@ import { useParams } from 'react-router-dom'
 import { TSpotifyAlbum } from '@/types/SpotifyAlbum'
 import { TSpotifyArtist } from '@/types/SpotifyArtist'
 
-import AlbumLastFmInfo from '@/components/Album/AlbumLastFmInfo'
 import AlbumOverview from '@/components/Album/AlbumOverview'
 import AlbumTracklist from '@/components/Album/AlbumTracklist'
 import ErrorDisplay from '@/components/shared/ErrorDisplay'
@@ -137,7 +136,6 @@ const AlbumDetailLayout = () => {
 
         {album.label && <Text className="mb-2" variant='h5'>{album.label}</Text>}
 
-        <AlbumLastFmInfo artistName={album.artists[0]?.name || ''} albumName={album.name} />
       </div>
     </div>
   )

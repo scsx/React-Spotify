@@ -6,7 +6,6 @@ const https = require('https')
 const fs = require('fs')
 
 // --- Importação de Rotas ---
-const lastFmRoutes = require('./routes/lastfm')
 const geniusRoutes = require('./routes/genius')
 const discogsRoutes = require('./routes/discogs')
 const spotifyAuthRoutes = require('./routes/spotifyAuth')
@@ -70,9 +69,6 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
 // --- ROUTES ---
-// LastFM routes.
-app.use('/api/lastfm', lastFmRoutes)
-
 // Genius routes.
 app.use('/api/genius', geniusRoutes)
 
@@ -121,9 +117,6 @@ if (process.env.NODE_ENV === 'production') {
   httpsServer.listen(API_PORT, FRONTEND_HOST, () => {
     console.log(`Express API running at https://${FRONTEND_HOST}:${API_PORT}`)
     console.log(`Test with: https://${FRONTEND_HOST}:${API_PORT}/api/test`)
-    console.log(
-      `Test Last.FM info with: https://${FRONTEND_HOST}:${API_PORT}/api/lastfm/artist.getinfo?artist=Radiohead`
-    )
   })
 }
 

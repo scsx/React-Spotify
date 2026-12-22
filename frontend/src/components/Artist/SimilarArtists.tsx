@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react'
 
-import { TLastFmArtistGetInfoResponse } from '@/types/LastFmArtist'
 import { TSpotifyArtist } from '@/types/SpotifyArtist'
-import { FaLastfm } from 'react-icons/fa'
 
 import Hyperlink from '@/components/shared/Hyperlink'
 import Text from '@/components/shared/Text'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 import { getSpotifySimilarArtists } from '@/services/spotify/getSpotifySimilarArtists'
 
@@ -14,18 +11,9 @@ import CardArtistLight from './CardArtistLight'
 
 type SimilarArtistsProps = {
   artistId: string
-  lastFmSimilar?: TLastFmArtistGetInfoResponse['artist']['similar'] | null
 }
-const SimilarArtists: React.FC<SimilarArtistsProps> = ({
-  artistId,
-  lastFmSimilar,
-}): JSX.Element => {
+const SimilarArtists: React.FC<SimilarArtistsProps> = ({ artistId }): JSX.Element => {
   const [spotifySimilarArtists, setSpotifySimilarArtists] = useState<TSpotifyArtist[] | null>(null)
-  const [activeTab, setActiveTab] = useState('spotifyRelated')
-
-  const onTabChange = (value: string) => {
-    setActiveTab(value)
-  }
 
   useEffect(() => {
     const fetchSpotifySimilarArtists = async () => {
@@ -59,43 +47,7 @@ const SimilarArtists: React.FC<SimilarArtistsProps> = ({
         Similar Artists
       </Text>
 
-      {spotifySimilarArtists && lastFmSimilar ? (
-        <Tabs value={activeTab} onValueChange={onTabChange}>
-          <TabsList className="bg-slate-200 dark:bg-card">
-            <TabsTrigger value="spotifyRelated">Spotify</TabsTrigger>
-            <TabsTrigger value="lastfmRelated">LastFM</TabsTrigger>
-          </TabsList>
-          <TabsContent value="spotifyRelated">
-            <div className="grid grid-cols-3 gap-4">{renderSpotifySimilar()}</div>
-          </TabsContent>
-          <TabsContent value="lastfmRelated">
-            {lastFmSimilar &&
-              lastFmSimilar.artist &&
-              lastFmSimilar.artist.map((artist) => {
-                return (
-                  <div className="mt-4" key={artist.name}>
-                    <h5 className="text-lg">
-                      <Hyperlink href={`/artists/?searchKey=${artist.name}`} variant="title">
-                        {artist.name}
-                      </Hyperlink>
-                    </h5>
-                    {/* TODO: test Hyperlink when LastFM works again. */}
-                    <Hyperlink
-                      className="flex text-sm mr-4 text-gray-500 hover:text-black dark:hover:text-white"
-                      external
-                      href={artist.url}
-                    >
-                      <FaLastfm className="text-red-500 mt-1 mr-1" />
-                      View on LastFM
-                    </Hyperlink>
-                  </div>
-                )
-              })}
-          </TabsContent>
-        </Tabs>
-      ) : (
-        <div className="grid grid-cols-3 gap-4">{renderSpotifySimilar()}</div>
-      )}
+      <div className="grid grid-cols-3 gap-4">{renderSpotifySimilar()}</div>
       <Text color="gray" className="mt-4">
         The Spotify endpoint for related artists is deprecated for{' '}
         <Hyperlink

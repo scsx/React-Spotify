@@ -9,7 +9,6 @@ import { GiSoundWaves } from 'react-icons/gi'
 
 import TrackAudioFeatures from '@/components/Tracks/TrackPage/TrackAudioFeatures/TrackAudioFeatures'
 import TrackDetailGeniusLyrics from '@/components/Tracks/TrackPage/TrackDetailGeniusLyrics'
-import TrackDetailSimilarTracks from '@/components/Tracks/TrackPage/TrackDetailSimilarTracks'
 import TrackHero from '@/components/Tracks/TrackPage/TrackHero'
 import Hyperlink from '@/components/shared/Hyperlink'
 import Text from '@/components/shared/Text'
@@ -90,10 +89,6 @@ const TrackDetailLayout = (): JSX.Element | null => {
                 <TrackAudioFeatures track={skileyTrack} />
               </div>
             )}
-
-            {!skileyTrack && <TrackDetailSimilarTracks track={track} limit={8} />}
-
-            {skileyTrack && <TrackDetailSimilarTracks track={track} />}
 
             {!skileyTrack && (
               <div className="mb-16">
