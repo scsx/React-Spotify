@@ -27,9 +27,14 @@ export function useLibraryJobSync() {
   useEffect(() => {
     if (!jobId) return
 
+    let isPolling = false
+    let isActive = true
     const poll = async () => {
+      if (isPolling || !isActive) return
+      isPolling = true
       try {
         const data = await getLibrarySyncStatus(jobId)
+        if (!isActive) return
         setCurrentJobProgress(data.progress || null)
 
         if (data.status === 'completed') {
@@ -44,6 +49,8 @@ export function useLibraryJobSync() {
         }
       } catch (err) {
         console.error('Error polling job status:', err)
+      } finally {
+        isPolling = false
       }
     }
 
@@ -51,6 +58,7 @@ export function useLibraryJobSync() {
     pollRef.current = window.setInterval(poll, 2000)
 
     return () => {
+      isActive = false
       if (pollRef.current) window.clearInterval(pollRef.current)
     }
   }, [jobId])

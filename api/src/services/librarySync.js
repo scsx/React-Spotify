@@ -11,6 +11,7 @@ const axios = require('axios')
 const { v4: uuidv4 } = require('uuid')
 
 const { SPOTIFY_API_BASE } = require('../utils/constants-api')
+const { fetchPlaylistDetails } = require('./spotifyPlaylistDetails')
 const {
   initStore,
   createJob,
@@ -28,13 +29,6 @@ const DEFAULTS = {
 }
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-
-async function fetchPlaylistDetails(playlistId, accessToken) {
-  const { data } = await axios.get(`${SPOTIFY_API_BASE}/playlists/${playlistId}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  })
-  return data
-}
 
 async function fetchAllPlaylistTracks(
   playlistId,
@@ -75,9 +69,7 @@ async function fetchPlaylistsMetadata(playlistIds, accessToken) {
   
   for (const id of playlistIds) {
     try {
-      const { data } = await axios.get(`${SPOTIFY_API_BASE}/playlists/${id}`, {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      })
+      const data = await fetchPlaylistDetails(id, accessToken)
       
       // total_tracks pode estar em diferentes formatos
       const totalTracks = data.tracks?.total || data.total_tracks || 0

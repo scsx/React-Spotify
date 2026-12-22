@@ -6,16 +6,9 @@ const express = require('express')
 const router = express.Router()
 const axios = require('axios')
 const { requireSpotifyAccessToken } = require('../../utils/spotifyAuthMiddleware')
+const { fetchPlaylistDetails } = require('../../services/spotifyPlaylistDetails')
 
 router.use(requireSpotifyAccessToken)
-
-// Busca os detalhes completos de uma playlist pelo ID na API do Spotify.
-async function fetchFullPlaylistDetails(playlistId, accessToken) {
-  const response = await axios.get(`${SPOTIFY_API_BASE}/playlists/${playlistId}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  })
-  return response.data
-}
 
 // Pagina todas as playlists do utilizador até esgotar os resultados.
 async function getAllUserPlaylists(accessToken) {
@@ -60,7 +53,7 @@ router.get('/favorites', async (req, res) => {
   const matches = playlists.filter((p) => p.name.toLowerCase().includes('favorite'))
 
   const full = await Promise.all(
-    matches.map((p) => fetchFullPlaylistDetails(p.id, req.spotifyAccessToken).catch(() => null))
+    matches.map((p) => fetchPlaylistDetails(p.id, req.spotifyAccessToken).catch(() => null))
   )
 
   res.json({ items: full.filter(Boolean), total: full.length })
@@ -77,7 +70,7 @@ router.get('/:filterType(your-top-songs|by-year)', async (req, res) => {
   const matches = playlists.filter((p) => p.name.toLowerCase().includes(term.toLowerCase()))
 
   const full = await Promise.all(
-    matches.map((p) => fetchFullPlaylistDetails(p.id, req.spotifyAccessToken).catch(() => null))
+    matches.map((p) => fetchPlaylistDetails(p.id, req.spotifyAccessToken).catch(() => null))
   )
 
   res.json({ items: full.filter(Boolean), total: full.length })
@@ -104,7 +97,7 @@ router.post('/by-names', async (req, res) => {
     }
 
     try {
-      found.push(await fetchFullPlaylistDetails(match.id, req.spotifyAccessToken))
+      found.push(await fetchPlaylistDetails(match.id, req.spotifyAccessToken))
     } catch {
       notFound.push(name)
     }
