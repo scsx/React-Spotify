@@ -71,6 +71,7 @@ export type TTLibraryTopGenres = {
   id: string
   genres: { genre: string; count: number }[]
   allGenres?: { genre: string; count: number }[]
+  totalTracks?: number
   status?: 'loading' | 'complete' | 'error'
   error?: string
   updatedAt: number

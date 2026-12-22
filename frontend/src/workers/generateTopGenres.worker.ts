@@ -22,6 +22,7 @@ self.onmessage = async () => {
       id: 'latest',
       genres: topGenres,
       allGenres,
+      totalTracks: skileyData.length,
       status: 'complete',
       updatedAt: Date.now(),
     }

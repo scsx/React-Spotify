@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 
 import { useAllGenres } from '@/hooks/useAllGenres'
 import { useTopGenres } from '@/hooks/useTopGenres'
-import { scaleLog } from '@visx/scale'
 
 import Loading from '@/components/shared/Loading'
 import Text from '@/components/shared/Text'
@@ -12,45 +11,69 @@ type Genre = {
   count: number
 }
 
-const GenresList = ({ genres }: { genres: Genre[] }) => {
+type GenresListProps = {
+  genres: Genre[]
+  totalTracks: number | null
+}
+
+const GenresList = ({ genres, totalTracks }: GenresListProps) => {
   const sortedGenres = useMemo(
     () => [...genres].sort((a, b) => b.count - a.count),
     [genres]
   )
 
-  const fontScale = useMemo(() => {
-    const values = sortedGenres.map((genre) => genre.count)
-    if (values.length === 0 || Math.min(...values) === Math.max(...values)) return null
-
-    return scaleLog({
-      domain: [Math.min(...values), Math.max(...values)],
-      range: [16, 48],
-    })
-  }, [sortedGenres])
+  const maxCount = sortedGenres[0]?.count ?? 0
 
   return (
-    <div className="flex w-full flex-wrap gap-x-6 gap-y-2">
-      {sortedGenres.map((genre) => (
-        <span
-          key={genre.genre}
-          className="inline-block max-w-full break-words text-center font-light text-primary"
-          style={{
-            fontSize: `${(fontScale ? fontScale(genre.count) : 32) * 1.15}px`,
-            overflowWrap: 'anywhere',
-          }}
-        >
-          {genre.genre}{' '}
-          <span className="whitespace-nowrap text-[0.5em] text-white">
-            {genre.count}
-          </span>
-        </span>
-      ))}
-    </div>
+    <ul className="space-y-3">
+      {sortedGenres.map(({ genre, count }) => {
+        const width = maxCount > 0 ? (count / maxCount) * 100 : 0
+        let percentage = '—'
+
+        if (totalTracks !== null && totalTracks > 0) {
+          percentage = `${((count / totalTracks) * 100).toLocaleString('pt-PT', {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          })}%`
+        }
+
+        return (
+          <li
+            key={genre}
+            className="grid grid-cols-[6rem_minmax(0,1fr)_4rem] items-center gap-3 sm:grid-cols-[11rem_minmax(0,1fr)_4rem]"
+          >
+            <span className="break-words text-right text-sm">
+              {genre}
+            </span>
+
+            <div className="relative h-6 bg-muted">
+              <div
+                aria-hidden="true"
+                className="h-full bg-primary"
+                style={{ width: `${width}%` }}
+              />
+              <span className="absolute inset-y-0 right-2 flex items-center px-1 text-xs tabular-nums text-foreground">
+                {count.toLocaleString('pt-PT')}
+              </span>
+            </div>
+
+            <span className="text-right text-sm tabular-nums text-muted-foreground">
+              {percentage}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
 const GenresPageLayout = () => {
-  const { topGenres, isLoading: isLoadingTopGenres } = useTopGenres()
+  const {
+    topGenres,
+    totalTracks,
+    isLoading: isLoadingTopGenres,
+  } = useTopGenres()
+
   const {
     allGenres,
     isLoading: isLoadingAllGenres,
@@ -62,7 +85,9 @@ const GenresPageLayout = () => {
   if (isLoadingTopGenres) {
     topGenresContent = <Loading />
   } else if (topGenres.length > 0) {
-    topGenresContent = <GenresList genres={topGenres} />
+    topGenresContent = (
+      <GenresList genres={topGenres} totalTracks={totalTracks} />
+    )
   }
 
   let allGenresContent = null
