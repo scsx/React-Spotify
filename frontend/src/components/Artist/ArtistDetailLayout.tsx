@@ -40,6 +40,11 @@ const ArtistDetailLayout = (): JSX.Element => {
         setError(null)
 
         const fetchedArtist = await getSpotifyArtist(artistId)
+        console.log('Spotify artist genres:', {
+          id: fetchedArtist.id,
+          name: fetchedArtist.name,
+          genres: fetchedArtist.genres,
+        })
         setArtist(fetchedArtist)
         setArtistHasImage(!!(fetchedArtist.images && fetchedArtist.images.length > 0))
 

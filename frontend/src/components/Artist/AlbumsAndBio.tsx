@@ -100,7 +100,6 @@ const AlbumsAndBio: React.FC<TAlbumsAndBioProps> = ({ artistName, artistURI }): 
       try {
         const data = await getDiscogsBandMembers(artistName)
         setArtistMembers(data)
-        console.log('Discogs band members:', data)
       } catch (error) {
         console.error('Error fetching band members:', error)
       }

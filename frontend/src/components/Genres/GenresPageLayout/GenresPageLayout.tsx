@@ -1,92 +1,59 @@
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 
 import { useTopGenres } from '@/hooks/useTopGenres'
 import { scaleLog } from '@visx/scale'
-import { Text as VisxText } from '@visx/text'
-import { Wordcloud } from '@visx/wordcloud'
 
 import Loading from '@/components/shared/Loading'
 import Text from '@/components/shared/Text'
 
-type TWordData = {
-  text: string
-  value: number
-}
-
 const GenresPageLayout = () => {
   const { topGenres, isLoading } = useTopGenres()
 
-  const WIDTH = 1000
-  const HEIGHT = 600
-
-  // Convert to wordcloud format
-  const words: TWordData[] = useMemo(
-    () => topGenres.map((g) => ({ text: g.genre, value: g.count })),
+  const sortedGenres = useMemo(
+    () => [...topGenres].sort((a, b) => b.count - a.count),
     [topGenres]
   )
 
-  // Font scale
   const fontScale = useMemo(() => {
-    const values = words.map((w) => w.value)
+    const values = sortedGenres.map((genre) => genre.count)
+    if (values.length === 0 || Math.min(...values) === Math.max(...values)) return null
+
     return scaleLog({
       domain: [Math.min(...values), Math.max(...values)],
       range: [16, 48],
     })
-  }, [words])
-
-  const fontSizeSetter = useCallback((word: TWordData) => fontScale(word.value), [fontScale])
-
-  // Map to get count for each genre
-  const wordCountMap = useMemo(() => {
-    return new Map(topGenres.map((g) => [g.genre, g.count]))
-  }, [topGenres])
+  }, [sortedGenres])
 
   if (isLoading) return <Loading />
 
   if (topGenres.length === 0) return <Text>No genres found</Text>
 
   return (
-    <div className="pt-16">
-      <Text variant="h2" className="mb-8">
-        Top Genres
+    <div className="pt-8">
+      <Text variant="h3" className="mb-8">
+        Top {sortedGenres.length} genres, based on Liked Songs
       </Text>
 
-      <div className="w-full flex justify-center">
-        <Wordcloud
-          words={words}
-          width={WIDTH}
-          height={HEIGHT}
-          fontSize={fontSizeSetter}
-          font="system-ui, -apple-system, sans-serif"
-          padding={12}
-          random={() => 0.5}
-        >
-          {(cloudWords) =>
-            cloudWords
-              .filter((w): w is typeof w & { text: string } => w.text != null)
-              .map((w) => (
-                <VisxText
-                  key={w.text}
-                  fill="currentColor"
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  style={{
-                    fontSize: `${w.size}px`,
-                    fontFamily: w.font,
-                    fontWeight: 500,
-                    opacity: 0.8,
-                  }}
-                  transform={`translate(${w.x}, ${w.y})`}
-                >
-                  {`${w.text} (${(wordCountMap.get(w.text) ?? 0).toString()})`}
-                </VisxText>
-              ))
-          }
-        </Wordcloud>
+      <div className="flex w-full flex-wrap gap-x-6 gap-y-2">
+        {sortedGenres.map((genre) => (
+          <span
+            key={genre.genre}
+            className="inline-block max-w-full break-words text-center font-light text-primary"
+            style={{
+              fontSize: `${(fontScale ? fontScale(genre.count) : 32) * 1.15}px`,
+              overflowWrap: 'anywhere',
+            }}
+          >
+            {genre.genre}{' '}
+            <span className="whitespace-nowrap text-[0.5em] text-white">
+              {genre.count}
+            </span>
+          </span>
+        ))}
       </div>
 
-      <Text variant="paragraph" color="muted" className="mt-4 text-sm">
-        {words.length} géneros
+      <Text variant="h3" className="mb-8 mt-16">
+        All genres, based on Liked Songs
       </Text>
     </div>
   )
