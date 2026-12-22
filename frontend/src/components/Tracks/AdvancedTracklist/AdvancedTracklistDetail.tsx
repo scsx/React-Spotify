@@ -27,7 +27,7 @@ const AdvancedTracklistDetail = ({
   const getSpotifyIdFromUrl = (url: string) => {
     if (!url) return ''
     const parts = url.split('/')
-    return parts[parts.length - 1] || ''
+    return parts.at(-1) || ''
   }
 
   const boxClass = 'pt-4 px-5 pb-2 mb-4 border bg-background dark:bg-black'
