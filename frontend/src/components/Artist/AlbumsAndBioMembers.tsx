@@ -15,9 +15,12 @@ const AlbumsAndBioMembers = ({ artistMembers }: TAlbumsAndBioMembersProps): JSX.
   return (
     <TabsContent value="members" className="pt-16">
       <div>
-        <Text variant="h2" className="flex items-baseline gap-x-2 mb-8">
-          Members from
-          <IconBrand type="discogs" className="text-2xl" />
+        <Text variant="h2" className="flex items-baseline gap-x-2 mb-2">
+          Members
+        </Text>
+        <Text variant="h5" className="flex items-baseline gap-x-2 mb-8">
+          Information provided by
+          <IconBrand type="discogs" className="text-md" />
           <span className="text-orange-discogs">Discogs</span>
         </Text>
         {artistMembers.members && artistMembers.members.length > 0 ? (

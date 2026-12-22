@@ -63,7 +63,7 @@ const ArtistDetailLayout = (): JSX.Element => {
       }
     }
 
-    fetchData()
+    void fetchData()
   }, [artistId])
 
   useEffect(() => {
@@ -105,7 +105,7 @@ const ArtistDetailLayout = (): JSX.Element => {
             <div className="grid grid-cols-3 gap-8 -mt-28">
               <div className="col-start-2 col-end-4">
                 {artistHasImage && (
-                  <AspectRatio ratio={1 / 1} className="rounded-sm overflow-hidden">
+                  <AspectRatio ratio={1} className="rounded-sm overflow-hidden">
                     <img
                       className="rounded-sm p-1 bg-white dark:bg-black"
                       src={`${artist.images[0].url}`}
@@ -117,8 +117,24 @@ const ArtistDetailLayout = (): JSX.Element => {
             </div>
 
             <TopTracks artistId={artist.id} />
-            <ArtistsGenres genres={artist.genres} />
-            <SimilarArtists artistId={artist.id} />
+
+            {artist.genres?.length > 0 ? (
+              <>
+                <ArtistsGenres genres={artist.genres} />
+                <SimilarArtists artistId={artist.id} />
+              </>
+            ) : (
+              <div className="mb-14">
+                <Text variant="h2" className="mb-4">
+                  Genres
+                </Text>
+                <Text color="gray">
+                  Spotify is changing genre availability in its API. No genres were returned
+                  for this artist, so genre-based similar artist suggestions are also
+                  unavailable.
+                </Text>
+              </div>
+            )}
           </div>
         </div>
       </div>
