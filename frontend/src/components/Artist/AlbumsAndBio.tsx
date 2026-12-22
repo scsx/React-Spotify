@@ -20,7 +20,6 @@ import AlbumsAndBioMembers from './AlbumsAndBioMembers'
 import CoverMosaic from './CoverMosaic'
 
 type AlbumsAndBioProps = {
-  biographyLastFM?: string
   artistName: string
   artistURI: string
 }
@@ -40,11 +39,7 @@ const IconLink = ({ href, children }: TIconLinkProps) => {
   )
 }
 
-const AlbumsAndBio: React.FC<AlbumsAndBioProps> = ({
-  biographyLastFM = '',
-  artistName,
-  artistURI,
-}): JSX.Element => {
+const AlbumsAndBio: React.FC<AlbumsAndBioProps> = ({ artistName, artistURI }): JSX.Element => {
   const { artistId } = useParams<string>()
   const [albums, setAlbums] = useState<TSpotifyAlbum[] | []>([])
   const [singles, setSingles] = useState<TSpotifyAlbum[] | []>([])
@@ -90,7 +85,7 @@ const AlbumsAndBio: React.FC<AlbumsAndBioProps> = ({
     }
 
     fetchData()
-  }, [artistId, biographyLastFM])
+  }, [artistId])
 
   useEffect(() => {
     if (albums.length === 0 && singles.length !== 0) {
@@ -120,15 +115,12 @@ const AlbumsAndBio: React.FC<AlbumsAndBioProps> = ({
         <div className="mt-16">
           <Loading type="skeleton" gridSize="2x2" />
         </div>
-      ) : albums.length > 0 || singles.length > 0 || biographyLastFM ? (
+      ) : albums.length > 0 || singles.length > 0 ? (
         <Tabs value={activeTab} onValueChange={onTabChange} className="w-full">
           <div className="flex">
             <TabsList className="mb-4">
               <TabsTrigger value="albums">Albums</TabsTrigger>
               <TabsTrigger value="singles">Singles</TabsTrigger>
-              {biographyLastFM && biographyLastFM !== '' && (
-                <TabsTrigger value="bio">Biography</TabsTrigger>
-              )}
               {artistMembers && !('error' in artistMembers) && (
                 <TabsTrigger value="members">Members</TabsTrigger>
               )}
@@ -187,14 +179,6 @@ const AlbumsAndBio: React.FC<AlbumsAndBioProps> = ({
               </div>
             )}
           </TabsContent>
-          {biographyLastFM && biographyLastFM !== '' && (
-            <TabsContent value="bio">
-              <Text
-                dangerouslySetInnerHTML={{ __html: biographyLastFM.replace(/\n/g, '<br>') }}
-                className="pt-16"
-              />
-            </TabsContent>
-          )}
           {artistMembers && !('error' in artistMembers) && (
             <AlbumsAndBioMembers artistMembers={artistMembers} />
           )}

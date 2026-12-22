@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 
 import { useLocation, useParams } from 'react-router-dom'
 
-import { TLastFmArtistGetInfoResponse } from '@/types/LastFmArtist'
-import { TLastFmTag } from '@/types/LastFmTag'
 import { TSpotifyArtist } from '@/types/SpotifyArtist'
 import { twMerge } from 'tailwind-merge'
 
@@ -16,7 +14,6 @@ import Loading from '@/components/shared/Loading'
 import Text from '@/components/shared/Text'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 
-import { getLastFMArtistInfo } from '@/services/lastfm/getLastFMArtistInfo'
 import { getSpotifyArtist } from '@/services/spotify/getSpotifyArtist'
 import { getSpotifyArtistIsFollowedByUser } from '@/services/spotify/getSpotifyArtistIsFollowedByUser'
 
@@ -26,10 +23,6 @@ const ArtistDetailLayout = (): JSX.Element => {
 
   const [artist, setArtist] = useState<TSpotifyArtist | null>(null)
   const [artistHasImage, setArtistHasImage] = useState<boolean>(false)
-  const [lastFmResponseData, setLastFmResponseData] = useState<TLastFmArtistGetInfoResponse | null>(
-    null
-  )
-  const [lastFmArtistTags, setLastFmArtistTags] = useState<TLastFmTag[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [isFollowed, setIsFollowed] = useState<boolean>(false)
@@ -53,24 +46,6 @@ const ArtistDetailLayout = (): JSX.Element => {
         const followed = await getSpotifyArtistIsFollowedByUser(artistId)
         setIsFollowed(followed)
 
-        if (fetchedArtist?.name) {
-          const lastFmResponse = await getLastFMArtistInfo(fetchedArtist.name)
-
-          if ('error' in lastFmResponse) {
-            setLastFmResponseData(null)
-            setLastFmArtistTags(null)
-          } else {
-            setLastFmResponseData(lastFmResponse)
-
-            const tags =
-              lastFmResponse.artist?.tags?.tag?.map((tag) => ({
-                name: tag.name,
-                url: tag.url,
-              })) ?? []
-
-            setLastFmArtistTags(tags.length > 0 ? tags : null)
-          }
-        }
       } catch (err: unknown) {
         if (err instanceof Error) {
           setError(err.message)
@@ -118,11 +93,7 @@ const ArtistDetailLayout = (): JSX.Element => {
       <div className="relative container">
         <div className="grid grid-cols-4 gap-16">
           <div className="col-span-2">
-            <AlbumsAndBio
-              biographyLastFM={lastFmResponseData?.artist?.bio?.content || ''}
-              artistName={artist.name}
-              artistURI={artist.uri}
-            />
+            <AlbumsAndBio artistName={artist.name} artistURI={artist.uri} />
           </div>
 
           <div className={twMerge('col-span-2', artistHasImage ? 'pt-16' : 'pt-56')}>
@@ -141,11 +112,8 @@ const ArtistDetailLayout = (): JSX.Element => {
             </div>
 
             <TopTracks artistId={artist.id} />
-            <ArtistsGenres genres={artist.genres} lastFmTags={lastFmArtistTags ?? []} />
-            <SimilarArtists
-              artistId={artist.id}
-              lastFmSimilar={lastFmResponseData?.artist?.similar ?? null}
-            />
+            <ArtistsGenres genres={artist.genres} />
+            <SimilarArtists artistId={artist.id} />
           </div>
         </div>
       </div>

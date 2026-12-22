@@ -126,9 +126,6 @@ const DevNotes = () => {
               <span className="text-orange-discogs">Orange</span> Discogs API content.
             </Text>
             <Text as="li">
-              <span className="text-red-500">Red</span> LastFM API content.
-            </Text>
-            <Text as="li">
               <span className="text-blue-500">Blue</span> User info.
             </Text>
           </ul>
