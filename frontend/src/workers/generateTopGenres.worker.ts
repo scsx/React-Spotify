@@ -6,16 +6,13 @@ import { getTopGenres } from '@/services/skiley/getTopGenres'
 
 self.onmessage = async () => {
   try {
-    console.log('[Worker] Starting top genres calculation...')
 
     // 1. Get Skiley liked songs
     const skileyData = await getLocalSkileyTracks()
-    console.log(`[Worker] Loaded ${skileyData.length} Skiley songs`)
 
     // 2. Calculate the complete ordered genre list once
     const allGenres = await getTopGenres(skileyData)
     const topGenres = allGenres.slice(0, 30)
-    console.log('[Worker] Top genres calculated:', topGenres)
 
     // 3. Save to topGenres table in IndexedDB
     const result: TTLibraryTopGenres = {
@@ -28,7 +25,6 @@ self.onmessage = async () => {
     }
 
     await db.topGenres.put(result)
-    console.log('[Worker] Saved to IndexedDB')
 
     // 4. Send result back to main thread
     self.postMessage({
