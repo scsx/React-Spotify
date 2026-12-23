@@ -17,7 +17,7 @@ const PlaylistsLayout = (): JSX.Element => {
         return 'Liked Songs'
       case 'feature-stats':
         return 'Feature Stats'
-      case 'discovery-weekly':
+      case 'discover-weekly':
         return 'Discovery Weekly'
       case 'favorites':
         return 'Favorite Playlists'

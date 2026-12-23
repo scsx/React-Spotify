@@ -27,7 +27,7 @@ const FollowedArtists = () => {
         setIsLoading(false)
       }
     }
-    fetchFollowedArtists()
+    void fetchFollowedArtists()
   }, [])
 
   return (

@@ -27,7 +27,7 @@ const textStyles = tv({
     },
     color: {
       foreground: 'text-foreground',
-      muted: 'text-muted-foreground', // TODO: keep?
+      muted: 'text-muted-foreground',
       primary: 'text-primary',
       gray: 'text-gray-500',
     },

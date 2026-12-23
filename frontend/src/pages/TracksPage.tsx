@@ -1,12 +1,22 @@
+import Hyperlink from '@/components/shared/Hyperlink'
 import LikedSongs from '@/components/Tracks/LikedSongs/LikedSongs'
-import Text from '@/components/shared/Text'
+import PageHeader from '@/components/shared/PageHeader'
 
 const TracksPage = () => {
   return (
     <div className="relative container">
-      <Text variant="h1" className="mb-8">
-        Liked songs
-      </Text>
+      <PageHeader
+        title="Liked Songs"
+        breadcrumbs={
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Hyperlink href="/">Home</Hyperlink>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Liked Songs</li>
+          </ol>
+        }
+      />
       <LikedSongs />
     </div>
   )

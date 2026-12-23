@@ -143,9 +143,6 @@ const TrackHeroSaved = () => {
           </Text>
         ))}
       </ul>
-      <Text className="mt-2 ml-3">
-        (1) Check <Hyperlink href="/dev-notes#messy-ids">dev notes</Hyperlink>
-      </Text>
     </div>
   )
 }
